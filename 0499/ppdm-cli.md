@@ -12,7 +12,7 @@ run the following:
 
 *on ansible host*
 ```bash
-podman run -it --rm --pull=always  -v /home/admin/data01:/data01 \
+podman run -it --rm --pull=always  -v /data01:/data01 \
   -e PPDM_SERVER=ppdm-1.demo.local \
   -e PPDM_USERNAME=admin \
   -e PPDM_PASSWORD=Password123! \
@@ -27,13 +27,13 @@ this starts latest ppdm-cli vi podman, exposes port 8080 on ansible host for web
 ### Upgrade "workflow"
 
 the ppdm-cl upgrade workflow upgarde a ppdm instance.
-Download you update package to /home/admin/data01 on ansible host
+Download you update package to /data01 on ansible host
 
 pro tip: mount the nas share to data01, usde a new ansinle host session ( will be done autmatically in future version )
 
 *on ansible host*
 ```bash
-sudo mount -t nfs nas.demo.local:/datastore/shared /home/admin/data01
+sudo mount -t nfs nas.demo.local:/datastore/shared /data01
 ```
 
 now, form the ppdm-cli container on the ansible host, start the upgrade workflow
